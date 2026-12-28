@@ -1,0 +1,13 @@
+indicators:
+  - {id: liquidity.fed_assets, name: Fed Total Assets, source: fred, series_id: WALCL, category: liquidity, importance: core, frequency: weekly, unit: millions_usd, direction: contextual}
+  - {id: liquidity.m2, name: M2 Money Stock, source: fred, series_id: M2SL, category: liquidity, importance: core, frequency: monthly, unit: billions_usd, direction: contextual}
+  - {id: liquidity.reverse_repo, name: Overnight Reverse Repo, source: fred, series_id: RRPONTSYD, category: liquidity, importance: core, frequency: daily, unit: billions_usd, direction: contextual}
+  - {id: liquidity.tga, name: Treasury General Account, source: fred, series_id: WTREGEN, category: liquidity, importance: core, frequency: weekly, unit: billions_usd, direction: contextual}
+  - {id: risk.vix, name: VIX, source: fred, series_id: VIXCLS, category: risk, importance: core, frequency: daily, unit: index, direction: inverse_risk}
+  - {id: asset.us_2y, name: U.S. 2Y Treasury Yield, source: fred, series_id: DGS2, category: asset, importance: core, frequency: daily, unit: percent, direction: contextual}
+  - {id: asset.us_10y, name: U.S. 10Y Treasury Yield, source: fred, series_id: DGS10, category: asset, importance: core, frequency: daily, unit: percent, direction: contextual}
+  - {id: credit.us_hy_oas, name: U.S. High Yield OAS, source: fred, series_id: BAMLH0A0HYM2, category: credit, importance: core, frequency: daily, unit: percent, direction: inverse_risk}
+  - {id: credit.us_ig_oas, name: U.S. Investment Grade OAS, source: fred, series_id: BAMLC0A0CM, category: credit, importance: core, frequency: daily, unit: percent, direction: inverse_risk}
+  - {id: asset.sp500, name: S&P 500, source: fred, series_id: SP500, category: asset, importance: core, frequency: daily, unit: index, direction: pro_risk}
+  - {id: asset.usd_broad, name: Nominal Broad U.S. Dollar Index, source: fred, series_id: DTWEXBGS, category: asset, importance: core, frequency: daily, unit: index, direction: contextual}
+  - {id: asset.usdkrw, name: U.S. Dollars to Korean Won, source: fred, series_id: DEXKOUS, category: asset, importance: core, frequency: daily, unit: krw_per_usd, direction: contextual}
