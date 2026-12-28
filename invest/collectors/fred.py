@@ -1,14 +1,23 @@
 import os, sqlite3
 from datetime import datetime, timezone
 import requests
+import streamlit as st
 
 BASE="https://api.stlouisfed.org/fred"
 
 class FredClient:
     def __init__(self):
-        self.key=os.getenv("FRED_API_KEY")
+        self.key = (
+            os.getenv("FRED_API_KEY")
+            or st.secrets.get("FRED_API_KEY", None)
+        )
+        
         if not self.key:
-            raise RuntimeError("Set FRED_API_KEY before live mode.")
+            raise RuntimeError(
+                "FRED_API_KEY is missing. "
+                "Please configure Streamlit Secrets."
+            )
+
     def get(self, endpoint, params):
         r=requests.get(f"{BASE}/{endpoint}",
                        params={**params,"file_type":"json"},
