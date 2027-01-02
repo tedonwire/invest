@@ -15,3 +15,15 @@ CREATE TABLE IF NOT EXISTS derived_observations (
  momentum_20d REAL, acceleration_20d REAL, calculated_at TEXT,
  PRIMARY KEY(series_id, observation_date)
 );
+
+
+-- Frequency-aware derived indicators (v2). Legacy derived_observations is retained.
+CREATE TABLE IF NOT EXISTS derived_observations_v2 (
+ series_id TEXT NOT NULL, observation_date TEXT NOT NULL, value REAL,
+ change_short REAL, change_medium REAL, change_long REAL, change_1y REAL,
+ acceleration_medium REAL, zscore_1y REAL, zscore_3y REAL,
+ percentile_1y REAL, calculated_at TEXT NOT NULL,
+ PRIMARY KEY(series_id, observation_date)
+);
+CREATE INDEX IF NOT EXISTS idx_derived_v2_date
+ ON derived_observations_v2(observation_date);

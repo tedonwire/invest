@@ -1,59 +1,21 @@
 import os, sqlite3
 from datetime import datetime, timezone
 import requests
-import streamlit as st
 
 BASE="https://api.stlouisfed.org/fred"
 
 class FredClient:
     def __init__(self):
-        self.key = (
-            os.getenv("FRED_API_KEY")
-            or st.secrets.get("FRED_API_KEY", None)
-        )
-        
+        self.key=os.getenv("FRED_API_KEY")
         if not self.key:
-            raise RuntimeError(
-                "FRED_API_KEY is missing. "
-                "Please configure Streamlit Secrets."
-            )
-
-    def get(self, endpoint, params=None):
-        import requests
-        import json
-    
-        query = dict(params or {})
-        query["api_key"] = self.key
-        query["file_type"] = "json"
-    
-        url = f"https://api.stlouisfed.org/fred/{endpoint}"
-    
-        response = requests.get(
-            url,
-            params=query,
-            timeout=30
-        )
-    
-        if not response.ok:
-            try:
-                detail = response.json()
-            except ValueError:
-                detail = response.text[:1000]
-    
-            # API Key가 오류 메시지에 포함되더라도 노출되지 않도록 처리
-            detail = json.dumps(detail, ensure_ascii=False)
-            if self.key:
-                detail = detail.replace(self.key, "[REDACTED]")
-    
-            raise RuntimeError(
-                f"FRED API Error | "
-                f"HTTP Status: {response.status_code} | "
-                f"Endpoint: {endpoint} | "
-                f"Response: {detail}"
-            )
-    
-        return response.json()
-    
+            raise RuntimeError("Set FRED_API_KEY before live mode.")
+    def get(self, endpoint, params):
+        r=requests.get(f"{BASE}/{endpoint}",
+                       params={**params,"file_type":"json"},
+                       headers={"Authorization":f"Bearer {self.key}"},
+                       timeout=30)
+        r.raise_for_status()
+        return r.json()
     def metadata(self, sid):
         return self.get("series",{"series_id":sid})["seriess"][0]
     def observations(self,sid,start="2000-01-01"):
