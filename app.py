@@ -1,8 +1,4 @@
 import streamlit as st
-from pathlib import Path
-from threading import Lock
-
-from main import fetch, derive
 
 st.set_page_config(
     page_title="Investment Dashboard",
@@ -11,6 +7,11 @@ st.set_page_config(
 
 st.title("Investment Dashboard")
 
+st.success("Streamlit application started successfully.")
+
+if st.button("Test Button"):
+    st.success("Button clicked successfully.")
+    
 DB = Path(__file__).resolve().parent / "database" / "money_flow.db"
 
 @st.cache_resource
