@@ -6,7 +6,13 @@ BASE="https://api.stlouisfed.org/fred"
 
 class FredClient:
     def __init__(self):
-        self.key=os.getenv("FRED_API_KEY")
+        self.key = os.getenv("FRED_API_KEY")
+    
+        print(
+            "FRED_API_KEY configured:",
+            bool(self.key)
+        )
+    
         if not self.key:
             raise RuntimeError("Set FRED_API_KEY before live mode.")
 
